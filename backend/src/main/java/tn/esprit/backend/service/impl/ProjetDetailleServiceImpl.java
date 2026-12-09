@@ -49,7 +49,7 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public ProjetDetaille assignProjetDetailleToProjet(Long projetDetailleId, Long projetId) {
-        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId).orElse(null);
+        ProjetDetaille projetDetaille = projetDetailleRepository.findById(projetDetailleId).orElseThrow(() -> new RuntimeException("ProjetDetaille not found: " + projetDetailleId));
         Projet projet = projetRepository.findById(projetId).orElse(null);
         projetDetaille.setProjet(projet);
         return projetDetailleRepository.save(projetDetaille);

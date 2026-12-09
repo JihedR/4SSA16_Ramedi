@@ -52,7 +52,7 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public Equipe assignEquipeToEntreprise(Long equipeId, Long entrepriseId) {
-        Equipe equipe = equipeRepository.findById(equipeId).orElse(null);
+        Equipe equipe = equipeRepository.findById(equipeId).orElseThrow(() -> new RuntimeException("Equipe not found: " + equipeId));
         Entreprise entreprise = entrepriseRepository.findById(entrepriseId).orElse(null);
         equipe.setEntreprise(entreprise);
         return equipeRepository.save(equipe);
@@ -60,7 +60,7 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public Equipe assignEquipeToProjet(Long equipeId, Long projetId) {
-        Equipe equipe = equipeRepository.findById(equipeId).orElse(null);
+        Equipe equipe = equipeRepository.findById(equipeId).orElseThrow(() -> new RuntimeException("Equipe not found: " + equipeId));
         Projet projet = projetRepository.findById(projetId).orElse(null);
         equipe.getProjets().add(projet);
         return equipeRepository.save(equipe);
