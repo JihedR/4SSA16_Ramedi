@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/projet-detaille")
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = {"http://localhost:4200", "http://localhost:30080"})
 public class ProjetDetailleController {
 
     IProjetDetailleService projetDetailleService;
